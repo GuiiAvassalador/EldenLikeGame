@@ -1,0 +1,6 @@
+{
+  "name": "Eteria: Reinos de Cinza",
+  "description": "Action RPG 3D cooperativo dark fantasy com 5 classes, 4 biomas, dungeons com pausa de tempo, parceiro IA e Boss Final.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

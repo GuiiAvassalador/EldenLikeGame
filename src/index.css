@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #0b0d12;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
+  }
+}
+
+.font-display {
+  font-family: 'Cinzel', Georgia, serif;
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom thin dark-fantasy scrollbar inside modals only */
+.fantasy-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.fantasy-scroll::-webkit-scrollbar-track {
+  background: rgba(15, 18, 26, 0.8);
+}
+.fantasy-scroll::-webkit-scrollbar-thumb {
+  background: rgba(217, 155, 38, 0.45);
+  border-radius: 3px;
+}
+
+@keyframes stamina-shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-2px);
+  }
+  45% {
+    transform: translateX(2px);
+  }
+  70% {
+    transform: translateX(-1.5px);
+  }
+}
+
+.stamina-warn-shake {
+  animation: stamina-shake 0.24s ease-in-out;
+}
+
+/* Dark Fantasy Inventory thin gilded scrollbar */
+.inv-gold-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.inv-gold-scroll::-webkit-scrollbar-track {
+  background: rgba(200, 168, 107, 0.14);
+}
+.inv-gold-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #f3e4c3 0%, #c8a86b 65%, rgba(200, 168, 107, 0.45) 100%);
+  border-radius: 2px;
+}
+
+@keyframes inv-ember-rise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.75);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.78;
+  }
+  75% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate3d(var(--ember-dx, 14px), -140px, 0) scale(0.35);
+    opacity: 0;
+  }
+}
+
+.inv-ember {
+  animation: inv-ember-rise var(--ember-dur, 7s) linear infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inv-ember {
+    animation: none;
+    opacity: 0.25;
+  }
+}
+
+/* Run Time Meter — lightweight GPU-friendly arcane & solar animations */
+@keyframes rtm-ribbon-flow {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -48;
+  }
+}
+
+@keyframes rtm-arcane-pulse {
+  0%, 100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes rtm-sun-breathe {
+  0%, 100% {
+    transform: scale(0.95);
+    opacity: 0.82;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes rtm-final-surge {
+  0%, 100% {
+    transform: scale(0.92);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 1;
+  }
+}
+
+.rtm-ribbon-flow {
+  animation: rtm-ribbon-flow 3.2s linear infinite;
+}
+
+.rtm-ribbon-flow-fast {
+  animation: rtm-ribbon-flow 1.8s linear infinite;
+}
+
+.rtm-arcane-pulse {
+  animation: rtm-arcane-pulse 2.6s ease-in-out infinite;
+}
+
+.rtm-sun-breathe {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rtm-sun-breathe 2.4s ease-in-out infinite;
+}
+
+.rtm-final-surge {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rtm-final-surge 1.35s ease-in-out infinite;
+}
+
+.rtm-paused-anim {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rtm-ribbon-flow,
+  .rtm-ribbon-flow-fast,
+  .rtm-arcane-pulse,
+  .rtm-sun-breathe,
+  .rtm-final-surge {
+    animation: none;
+  }
+}
+
+/* Poison Status Bar — subtle toxic pulse while active */
+@keyframes poison-bar-pulse {
+  0%, 100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.poison-bar-glow {
+  animation: poison-bar-pulse 1.9s ease-in-out infinite;
+  will-change: opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .poison-bar-glow {
+    animation: none;
+    opacity: 0.82;
+  }
+}
